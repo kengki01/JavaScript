@@ -7,144 +7,182 @@
     <title> Tugas 4 Javascrip</title>
     <style>
         body {
-            font-family: Arial;
-            margin: 40px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
         }
 
         .container {
             width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2 {
+            margin: 5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
         }
 
         button {
-            margin-top: 10px;
+            padding: 8px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        hr {
+            margin: 20px 0;
         }
     </style>
 </head>
 
 <body>
-    <h1>Nama : kengki</h1>
-    <h2>NIM : 245314006 </h2>
-    <img scr="" width="120">
-    <hr>
-    <div class="container" id="app">
-        <label>Nama </label><br>
-        <input type="text" id="nama"><br><br>
-        <label>jumlah pilihan </label><br>
-        <input type="number" id="jumlah" min="1"><br>
-        <button onclick="buatInputPilihan()">OK</button>
-    </div>
+    <div class="container">
+        <img src="" width="120">
 
-    <script>
-        let pilihanArray = []
-        let namaUser = ""
-        let jumlahPilihan = 0
-        let pilihanUser = ""
+        <hr>
 
-        function buatInputPilihan() {
+        <div id="app">
 
-            namaUser = document.getElementById("nama").value;
-            jumlahPilihan = document.getElementById("jumlah").value;
+            <label>Nama</label>
+            <input type="text" id="nama">
 
-            if (namaUser === "" || jumlahPilihan === "") {
-                alert("Nama dan jumlah pilihan harus diisi!");
-                return;
-            }
+            <label>Jumlah Pilihan</label>
+            <input type="number" id="jumlah" min="1">
 
-            let html = `
+            <button onclick="buatInputPilihan()">OK</button>
+        </div>
+
+        <script>
+            let pilihanArray = []
+            let namaUser = ""
+            let jumlahPilihan = 0
+            let pilihanUser = ""
+
+            function buatInputPilihan() {
+
+                namaUser = document.getElementById("nama").value;
+                jumlahPilihan = document.getElementById("jumlah").value;
+
+                if (namaUser === "" || jumlahPilihan === "") {
+                    alert("Nama dan jumlah pilihan harus diisi!");
+                    return;
+                }
+
+                let html = `
             Nama : ${namaUser}<br>
             Jumlah Pilihan : ${jumlahPilihan}<br><br>
             `
 
-            for (let i = 1; i <= jumlahPilihan; i++) {
-                html += `
+                for (let i = 1; i <= jumlahPilihan; i++) {
+                    html += `
             Pilihan ${i} :
             <input type="text" id="pilihan${i}"><br><br>
             `
-            }
-
-            html += `<button onclick="buatRadio()">OK</button>`
-
-            document.getElementById("app").innerHTML = html
-
-        }
-
-        function buatRadio() {
-            pilihanArray = []
-            for (let i = 1; i <= jumlahPilihan; i++) {
-                let teks = document.getElementById("pilihan" + i).value
-                if (teks == "") {
-                    alert("Semua pilihan harus diisi")
-                    return
                 }
-                pilihanArray.push(teks)
+
+                html += `<button onclick="buatRadio()">OK</button>`
+
+                document.getElementById("app").innerHTML = html
+
             }
-            let html = `
+
+            function buatRadio() {
+                pilihanArray = []
+                for (let i = 1; i <= jumlahPilihan; i++) {
+                    let teks = document.getElementById("pilihan" + i).value
+                    if (teks == "") {
+                        alert("Semua pilihan harus diisi")
+                        return
+                    }
+                    pilihanArray.push(teks)
+                }
+                let html = `
                 Nama : ${namaUser}<br>
                 Jumlah Pilihan : ${jumlahPilihan}<br><br>
                 `
-            for (let i = 0; i < pilihanArray.length; i++) {
+                for (let i = 0; i < pilihanArray.length; i++) {
 
-                html += `
+                    html += `
                 <input type="radio" name="pilih" value="${pilihanArray[i]}">
                 ${pilihanArray[i]}<br>
                 `
-            }
-            html += `<br>
+                }
+                html += `<br>
                 Atau Dropdown:<br>
                 <select id="dropdown">
                 `
-            for (let i = 0; i < pilihanArray.length; i++) {
-                html += `<option>${pilihanArray[i]}</option>`
-            }
-            html += "</select><br><br><button onclick='inputEmail()'>OK</button>";
-                
-            document.getElementById("app").innerHTML = html
-        }
+                for (let i = 0; i < pilihanArray.length; i++) {
+                    html += `<option>${pilihanArray[i]}</option>`
+                }
+                html += "</select><br><br><button onclick='inputEmail()'>OK</button>";
 
-        function inputEmail() {
-
-            let radio = document.querySelector('input[name="pilih"]:checked')
-
-            if (radio) {
-                pilihanUser = radio.value
-            } else {
-                pilihanUser = document.getElementById("dropdown").value
+                document.getElementById("app").innerHTML = html
             }
 
-            let html = `
+            function inputEmail() {
+
+                let radio = document.querySelector('input[name="pilih"]:checked')
+
+                if (radio) {
+                    pilihanUser = radio.value
+                } else {
+                    pilihanUser = document.getElementById("dropdown").value
+                }
+
+                let html = `
             Email : <br>
             <input type="text" id="email"><br><br>
             <button onclick="tampilkanHasil()">OK</button>
             `
 
-            document.getElementById("app").innerHTML = html
+                document.getElementById("app").innerHTML = html
 
-        }
-
-        function tampilkanHasil() {
-
-            let email = document.getElementById("email").value
-
-            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/
-
-            if (!email.match(pattern)) {
-                alert("Email tidak valid, masukkan ulang!")
-                return
             }
 
-            let teksPilihan = pilihanArray.join(", ")
+            function tampilkanHasil() {
 
-            let hasil = `
+                let email = document.getElementById("email").value
+
+                let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+
+                if (!email.match(pattern)) {
+                    alert("Email tidak valid, masukkan ulang!")
+                    return
+                }
+
+                let teksPilihan = pilihanArray.join(", ")
+
+                let hasil = `
             <h3>
             Hallo, nama saya ${namaUser}, email saya ${email}. <br>
             Saya mempunyai ${jumlahPilihan} pilihan yaitu ${teksPilihan}. <br>
             Dan saya memilih ${pilihanUser}.
             </h3>
             `
-            document.getElementById("app").innerHTML = hasil
+                document.getElementById("app").innerHTML = hasil
 
-        }
-    </script>
+            }
+        </script>
 </body>
 
 </html>
