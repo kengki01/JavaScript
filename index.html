@@ -1,0 +1,150 @@
+<!-- link gacor  -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Tugas 4 Javascrip</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .container {
+            width: 500px;
+        }
+
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Nama : kengki</h1>
+    <h2>NIM : 245314006 </h2>
+    <img scr="" width="120">
+    <hr>
+    <div class="container" id="app">
+        <label>Nama </label><br>
+        <input type="text" id="nama"><br><br>
+        <label>jumlah pilihan </label><br>
+        <input type="number" id="jumlah" min="1"><br>
+        <button onclick="buatInputPilihan()">OK</button>
+    </div>
+
+    <script>
+        let pilihanArray = []
+        let namaUser = ""
+        let jumlahPilihan = 0
+        let pilihanUser = ""
+
+        function buatInputPilihan() {
+
+            namaUser = document.getElementById("nama").value;
+            jumlahPilihan = document.getElementById("jumlah").value;
+
+            if (namaUser === "" || jumlahPilihan === "") {
+                alert("Nama dan jumlah pilihan harus diisi!");
+                return;
+            }
+
+            let html = `
+            Nama : ${namaUser}<br>
+            Jumlah Pilihan : ${jumlahPilihan}<br><br>
+            `
+
+            for (let i = 1; i <= jumlahPilihan; i++) {
+                html += `
+            Pilihan ${i} :
+            <input type="text" id="pilihan${i}"><br><br>
+            `
+            }
+
+            html += `<button onclick="buatRadio()">OK</button>`
+
+            document.getElementById("app").innerHTML = html
+
+        }
+
+        function buatRadio() {
+            pilihanArray = []
+            for (let i = 1; i <= jumlahPilihan; i++) {
+                let teks = document.getElementById("pilihan" + i).value
+                if (teks == "") {
+                    alert("Semua pilihan harus diisi")
+                    return
+                }
+                pilihanArray.push(teks)
+            }
+            let html = `
+                Nama : ${namaUser}<br>
+                Jumlah Pilihan : ${jumlahPilihan}<br><br>
+                `
+            for (let i = 0; i < pilihanArray.length; i++) {
+
+                html += `
+                <input type="radio" name="pilih" value="${pilihanArray[i]}">
+                ${pilihanArray[i]}<br>
+                `
+            }
+            html += `<br>
+                Atau Dropdown:<br>
+                <select id="dropdown">
+                `
+            for (let i = 0; i < pilihanArray.length; i++) {
+                html += `<option>${pilihanArray[i]}</option>`
+            }
+            html += "</select><br><br><button onclick='inputEmail()'>OK</button>";
+                
+            document.getElementById("app").innerHTML = html
+        }
+
+        function inputEmail() {
+
+            let radio = document.querySelector('input[name="pilih"]:checked')
+
+            if (radio) {
+                pilihanUser = radio.value
+            } else {
+                pilihanUser = document.getElementById("dropdown").value
+            }
+
+            let html = `
+            Email : <br>
+            <input type="text" id="email"><br><br>
+            <button onclick="tampilkanHasil()">OK</button>
+            `
+
+            document.getElementById("app").innerHTML = html
+
+        }
+
+        function tampilkanHasil() {
+
+            let email = document.getElementById("email").value
+
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+
+            if (!email.match(pattern)) {
+                alert("Email tidak valid, masukkan ulang!")
+                return
+            }
+
+            let teksPilihan = pilihanArray.join(", ")
+
+            let hasil = `
+            <h3>
+            Hallo, nama saya ${namaUser}, email saya ${email}. <br>
+            Saya mempunyai ${jumlahPilihan} pilihan yaitu ${teksPilihan}. <br>
+            Dan saya memilih ${pilihanUser}.
+            </h3>
+            `
+            document.getElementById("app").innerHTML = hasil
+
+        }
+    </script>
+</body>
+
+</html>
